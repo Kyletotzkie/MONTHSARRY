@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love 💜</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+  
+/* PASSWORD LOCK SCREEN */
+
+.lock-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: linear-gradient(145deg,
+        #160525, #42145e, #702c91);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+    transition: opacity 1s, visibility 1s;
+}
+
+.lock-screen.unlocked {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.lock-content {
+    width: 100%;
+    max-width: 360px;
+    padding: 35px 25px;
+    border: 1px solid #e9b9ff66;
+    border-radius: 25px;
+    background: #ffffff12;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 40px #d58aff33;
+}
+
+.lock-icon {
+    font-size: 75px;
+    margin-bottom: 20px;
+    animation: heartbeat 1.5s infinite;
+}
+
+.lock-content h2 {
+    font-family: 'Playfair Display', serif;
+    color: #ffe0ff;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.lock-content p {
+    color: #e8c9f7;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.password-input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 30px;
+    border: 1px solid #e8baff;
+    outline: none;
+    background: #ffffff15;
+    color: white;
+    text-align: center;
+    font-size: 16px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.password-input::placeholder {
+    color: #d9b6e8;
+    letter-spacing: 1px;
+}
+
+.unlock-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg,
+        #d78aff, #ff9dd8);
+    color: #42145e;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.error-message {
+    color: #ffb3d9;
+    font-size: 12px;
+    margin-top: 15px;
+    min-height: 18px;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+  
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,
+        #160525, #351052, #6c348e, #261039);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND GLOW */
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    background: #b45cff;
+    filter: blur(150px);
+    top: 10%;
+    left: -100px;
+    opacity: .4;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    background: #ff73cf;
+    filter: blur(150px);
+    bottom: 0;
+    right: -100px;
+    opacity: .3;
+    z-index: -1;
+}
+
+/* MAIN */
+
+.container {
+    width: 100%;
+    max-width: 750px;
+    margin: auto;
+    padding: 45px 20px;
+    text-align: center;
+}
+
+/* HEADER */
+
+.small-title {
+    color: #e8baff;
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 10vw, 65px);
+    color: #fff0ff;
+    text-shadow: 0 0 20px #c77bff;
+    animation: appear 2s ease;
+}
+
+.subtitle {
+    margin-top: 12px;
+    color: #e5c9f7;
+    font-size: 14px;
+    font-weight: 300;
+}
+
+/* FLOWER */
+
+.bouquet img {
+    width: 200px;
+    margin: 10px 0;
+    display: inline-block;
+    animation: sway 3s infinite ease-in-out;
+    filter: drop-shadow(0 0 20px #ff9bdb);
+}
+
+/* DIVIDER */
+
+.divider {
+    width: 90px;
+    height: 2px;
+    margin: 25px auto;
+    background: linear-gradient(90deg,
+        transparent, #f5b9ff, transparent);
+}
+
+/* PHOTOS */
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    color: #f7d9ff;
+    margin-bottom: 25px;
+}
+
+.photos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 20px 0 35px;
+}
+
+.photo-card {
+    padding: 8px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 15px;
+    box-shadow: 0 8px 25px #13051e80;
+    transform: rotate(-3deg);
+    transition: .4s;
+    animation: appear 2s ease;
+}
+
+.photo-card:nth-child(2) {
+    transform: rotate(3deg);
+    margin-top: 15px;
+}
+
+.photo-card:nth-child(3) {
+    transform: rotate(-2deg);
+}
+
+.photo-card:hover {
+    transform: translateY(-12px) rotate(0deg) scale(1.05);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+.photo-card p {
+    font-size: 11px;
+    padding: 10px 0 4px;
+    color: #ffe7ff;
+}
+
+/* MESSAGE */
+
+.message {
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 22px;
+    padding: 28px 22px;
+    margin: 35px 0;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 40px #13051e60;
+}
+
+.message h2 {
+    font-family: 'Playfair Display', serif;
+    color: #ffcdf7;
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+.message p {
+    font-size: 14px;
+    line-height: 2;
+    color: #f4e5ff;
+}
+
+/* BUTTON */
+
+button {
+    border: none;
+    border-radius: 40px;
+    padding: 14px 30px;
+    background: linear-gradient(90deg,
+        #d78aff, #ff9dd8);
+    color: #45125f;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0 20px #d78aff80;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 35px #ff9dd8;
+}
+
+#secret {
+    display: none;
+    margin-top: 25px;
+    color: #ffd6f7;
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    animation: appear 1s ease;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 45px;
+    color: #d7b4ec;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ffb2ed;
+    pointer-events: none;
+    z-index: 5;
+    animation: floatUp linear forwards;
+    text-shadow: 0 0 15px #ff73cf;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: 1; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes sway {
+    0%,100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
+}
+
+/* MOBILE */
+
+@media(max-width: 480px) {
+    .container {
+        padding: 35px 14px;
+    }
+
+    .photo-card img {
+        height: 135px;
+    }
+
+    .photos {
+        gap: 8px;
+    }
+
+    .message {
+        padding: 23px 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+  
+<!-- PASSWORD SCREEN -->
+
+<div class="lock-screen" id="lockScreen">
+
+    <div class="lock-content">
+
+        <div class="lock-icon">🔐💜</div>
+
+        <h2>Hi, My Love!</h2>
+
+        <p>
+            Please, basahon mo po maski dagit ka. Ang password kaan is su password mo sa cp mo, pero version mo po. I Love you infinity My Love ♡
+        </p>
+
+        <input
+            type="password"
+            id="passwordInput"
+            class="password-input"
+            placeholder="Kung sako Mr.Kyle, Saimo is.... "
+        >
+
+        <button class="unlock-btn" onclick="unlockLove()">
+            Buksan mo na po Aki ko 💗
+        </button>
+
+        <div class="error-message" id="errorMessage"></div>
+
+        <p style="margin-top:20px; margin-bottom:0;">
+            Para sa Aki ko ♡
+        </p>
+
+    </div>
+
+</div>
+
+<!-- BACKGROUND MUSIC: place your music file beside this HTML file -->
+<audio id="backgroundMusic" src="background-music.mp3" loop preload="auto"></audio>
+
+<div class="container" id="lovePage" style="display:none;">
+
+    <p class="small-title">Happy First Monthsarry Aki</p>
+
+    <h1>I Love You</h1>
+  <h1>💜</h1>
+  
+
+    <p class="subtitle">
+        To the most important girl in my own world.
+    </p>
+
+    <div class="bouquet">
+      <img src="bouquet.png">
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="section-title">
+        My Favorite Person ♡
+    </h2>
+
+    <!-- HER THREE PHOTOS -->
+
+    <div class="photos">
+
+        <div class="photo-card">
+            <img src="her1.jpg" alt="My beautiful girl">
+            <p>My happiness ♡</p>
+        </div>
+
+        <div class="photo-card">
+            <img src="her2.jpg" alt="My favorite smile">
+            <p>My favorite smile ♡</p>
+        </div>
+
+        <div class="photo-card">
+            <img src="her3.jpg" alt="My everything">
+            <p>My everything ♡</p>
+        </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- LOVE MESSAGE -->
+
+    <div class="message">
+
+        <h2>Dear My Love, 💌</h2>
+
+        <p>
+            Ahmmm.... Aki, First of all sorry kase nag abot pa kita sa arog kaini sa mismong monthsarry ta, which is kasalanan ko naman. Pero sige ok, siguro babaguhon ko na talaga ang sadiri ko, di na ako masyado madukot pirmi, kase gusto ko kaya na ganon ako saimo, pero oo need ko man talaga na mag intindihon ang sitwasyon mo, dahil sa naiissue-han ka or baka kung ano masabi kan ibang tawo saimo. Sorry kung arog ako kaito🥲 sana okay kita talaga🥺
+            <br><br>
+
+            So, Happy First Monthsarry Aki😚💜
+Sorry kung wara ako magibo/matao para saimo, warang wara talaga ako, diko man aram kung makatao ako maski sa mga susunod, pa na mga events na mangyayare. Pero I hope igwa na akong matao/magibo para po saimo.
+            <br><br>
+
+            I Just want to remind you how special you are to me po Aki. Mahiling taka lang na nagaulok nauulok na man ako, makataning ta ka lang nagiging ayos na ako. Sana maging tawo ako na gusto mo talaga kase feeling ko grabing pagkukulang ko saimo na bagay, na parang hinahanap mo pa sa iba. Oo, di ako gwapo, di ako katalian, kababa kan confidence ko, warang kwarta kaya di ako saimo makaprovide, etc... Basta kagrabi. Kaya saaaanna, mag stay po ikaw sako hanggang sa maging ako yan gabos, except sa maging gwapo. 
+            <br><br>
+
+          Pero may sarong totoo sako na kaya ko nang itao, ang feelings ko po para saimo, I'm so lucky to have you po Aki, sobrang mahal na mahal na mahal na mahal ko ikaw..., I will love you over and over again po Aki. Until now di ako makapaniwala talaga na you're my gf🥹💜
+            <br><br>
+
+            Thank you for being with me po Aki.
+            <br><br>
+            I Love You a lot so much♾️
+          <br><br> 
+
+
+          Happy First Monthsarry Aki
+        </p>
+
+    </div>
+
+    <!-- SECRET BUTTON -->
+
+    <button onclick="showSecret()">
+        Click for a surprise 💗
+    </button>
+
+    <div id="secret">
+        You're my today, my tomorrow,
+        and my forever. I LOVE YOU! 💜
+    </div>
+
+    <footer>
+        MADE WITH LOVE JUST FOR YOU ♡
+    </footer>
+
+</>
+
+<script>
+
+// FLOATING HEARTS
+
+const hearts = ["💜", "💕", "💗", "♡", "💖", "❤️"];
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 22) + "px";
+
+    heart.style.animationDuration =
+        (4 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 9000);
+}
+
+setInterval(createHeart, 350);
+
+// SECRET MESSAGE
+
+function showSecret() {
+
+    const secret = document.getElementById("secret");
+
+    secret.style.display = "block";
+
+    for (let i = 0; i < 25; i++) {
+        setTimeout(createHeart, i * 100);
+    }
+}
+
+  
+// PASSWORD SETTINGS
+
+const correctPassword = "aki";
+
+function unlockLove() {
+
+    const enteredPassword =
+        document.getElementById("passwordInput").value;
+
+    const error =
+        document.getElementById("errorMessage");
+
+    if (enteredPassword === correctPassword) {
+
+        const lockScreen =
+            document.getElementById("lockScreen");
+
+        const lovePage =
+            document.getElementById("lovePage");
+
+        error.innerHTML = "";
+
+        // Start background music after a successful unlock.
+        const backgroundMusic = document.getElementById("backgroundMusic");
+        backgroundMusic.volume = 0.45;
+        backgroundMusic.play().catch(() => {
+            // Some browsers may block playback; the visitor can tap play if needed.
+            console.log("Music playback was blocked by the browser.");
+        });
+
+        lovePage.style.display = "block";
+
+        setTimeout(() => {
+            lockScreen.classList.add("unlocked");
+        }, 100);
+
+        // Extra floating hearts
+        for (let i = 0; i < 35; i++) {
+            setTimeout(createHeart, i * 100);
+        }
+
+    } else {
+
+        error.innerHTML =
+            "Mali po Aki ko, kaya mo po yan, hanggat may hininga, may ibubuga. 💔";
+
+        document.getElementById("passwordInput").value = "";
+
+    }
+}
+
+// Allow Enter key to unlock
+
+document.getElementById("passwordInput")
+.addEventListener("keypress", function(event) {
+
+    if (event.key === "Enter") {
+        unlockLove();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
